@@ -12,6 +12,9 @@ license = "MPL-2.0"
 license-files = ["LICENSE"]
 dependencies = ["numpy", "soundfile", "cryptography>=44"]
 
+[project.scripts]
+stegosafe = "stegosafe.cli.main:main"
+
 [project.optional-dependencies]
 dev = ["pytest"]
 desktop = ["PySide6"]
