@@ -1,10 +1,11 @@
-"""Command-line interface: stegosafe hide | reveal | capacity."""
+"""Command-line interface: stegosafe hide | reveal | capacity | analyze."""
 from __future__ import annotations
 
 import argparse
 import getpass
 import sys
 
+from stegosafe.desktop.controller import run_analyze
 from stegosafe.errors import StegoSafeError
 from stegosafe.media import read_wav
 from stegosafe.services import hide_file, max_message_bytes, reveal_file
@@ -27,6 +28,10 @@ def _build_parser() -> argparse.ArgumentParser:
 
     c = sub.add_parser("capacity", help="Show how large a message a WAV can hold")
     c.add_argument("input")
+
+    a = sub.add_parser("analyze", help="Steganalysis report (chi-square prefix test)")
+    a.add_argument("input", help="WAV to analyse")
+    a.add_argument("--original", help="original carrier, to also report SNR")
     return p
 
 
@@ -35,6 +40,10 @@ def main(argv=None, getpass_fn=getpass.getpass) -> int:
     try:
         if args.command == "capacity":
             print(f"Maximum message size: {max_message_bytes(read_wav(args.input))} bytes")
+            return 0
+
+        if args.command == "analyze":
+            print(run_analyze(args.input, args.original))
             return 0
 
         if args.command == "hide":

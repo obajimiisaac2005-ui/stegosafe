@@ -20,3 +20,8 @@ def test_cli_wrong_password_and_mismatch(carrier, tmp_path, capsys):
     assert "Error" in capsys.readouterr().err
     answers = iter(["a", "b"])
     assert main(["hide", carrier, out, "-m", "x"], getpass_fn=lambda p: next(answers)) == 1
+
+
+def test_cli_analyze(carrier, capsys):
+    assert main(["analyze", carrier]) == 0
+    assert "Chi-square prefix profile" in capsys.readouterr().out
